@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Choice Store | 17 in 1 Complete Makeup Kit</title>
+  <meta name="description" content="Buy 17 in 1 Complete Makeup Kit at Choice Store. All-in-one beauty solution. Free home delivery all over Pakistan. Order via WhatsApp.">
+  <meta name="keywords" content="Makeup Kit, 17 in 1 Makeup, Beauty Products, Choice Store, Pakistan, Cash on Delivery">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #fef9f8 0%, #fff5f3 100%);
+      color: #2d1c1c;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    .gold-text { color: #c9a03a; }
+    .bg-gold { background-color: #c9a03a; }
+    .bg-soft-pink { background-color: #fce9ec; }
+    .bg-nude { background-color: #fdf6f0; }
+    .btn-whatsapp {
+      background-color: #25D366;
+      transition: all 0.3s ease;
+    }
+    .btn-whatsapp:hover {
+      background-color: #1da851;
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+    .btn-pink {
+      background: linear-gradient(135deg, #e8919c, #d47887);
+      transition: all 0.3s ease;
+    }
+    .btn-pink:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 28px rgba(200, 100, 120, 0.4);
+    }
+    .hover-lift {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 32px -14px rgba(0,0,0,0.15);
+    }
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+    .fade-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .pulse-whatsapp {
+      animation: greenPulse 2.2s infinite;
+    }
+    @keyframes greenPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .sticky-order-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: calc(100% - 32px);
+      max-width: 420px;
+    }
+    @media (min-width: 768px) {
+      .sticky-order-btn { display: none; }
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.active { display: flex; }
+    input, textarea, select {
+      border: 1px solid #e8d5d5;
+      background: #fffafa;
+      transition: all 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #c9a03a;
+      box-shadow: 0 0 0 3px rgba(201,160,58,0.1);
+      background: white;
+    }
+    .carousel-container {
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .carousel-slide {
+      min-width: 100%;
+    }
+    .review-carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .review-slide {
+      min-width: 100%;
+    }
+    @media (min-width: 768px) {
+      .review-slide { min-width: 50%; }
+    }
+    @media (min-width: 1024px) {
+      .review-slide { min-width: 33.333%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="bg-gradient-to-r from-pink-100 to-rose-100 text-gray-700 text-xs md:text-sm text-center py-2 font-medium overflow-hidden">
+  <div class="marquee">✨ Free Home Delivery All Over Pakistan | Cash on Delivery Available ✨</div>
+</div>
+
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14 md:h-16">
+    <span class="font-serif text-2xl md:text-3xl font-bold text-gray-800">Choice<span class="gold-text">.</span> Store</span>
+    <button onclick="openOrderModal()" class="btn-whatsapp text-white px-5 py-2 rounded-full flex items-center gap-2 text-sm font-semibold pulse-whatsapp">
+      <i class="ri-whatsapp-line text-lg"></i> Order Now
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="py-10 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 fade-section">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="text-center md:text-left">
+        <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">🔥 Best Seller</span>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-serif font-bold mt-4 leading-tight">17 in 1 Complete Makeup Kit</h1>
+        <p class="text-gray-600 mt-4 text-lg">Your All-in-One Beauty Solution for a Perfect Look</p>
+        <div class="text-3xl font-bold gold-text mt-4">Rs. 2,350</div>
+        <div class="flex flex-wrap gap-2 mt-4 justify-center md:justify-start">
+          <span class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-medium">✔ Cash on Delivery</span>
+          <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">🚚 Fast Shipping</span>
+          <span class="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-medium">💯 100% Original</span>
+        </div>
+        <button onclick="openOrderModal()" class="btn-pink text-white font-bold text-lg px-10 py-4 rounded-full mt-6 inline-flex items-center gap-3 shadow-xl">
+          <i class="ri-shopping-bag-line text-2xl"></i> Order Now
+        </button>
+      </div>
+      <div class="flex justify-center">
+        <img src="Picture.jpg" alt="17 in 1 Makeup Kit" class="w-full max-w-md h-auto object-cover rounded-2xl shadow-2xl float-animation" onerror="this.style.background='#fce9ec'; this.style.minHeight='350px';">
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Details -->
+  <section class="py-12 bg-nude fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-serif font-bold text-center mb-8">Product Details</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+          <p><strong>Material:</strong> Cream</p>
+          <p><strong>Feature:</strong> 17 in 1</p>
+          <p><strong>Pack:</strong> Pack of 17</p>
+          <p class="mt-3 font-semibold">📦 Package Includes:</p>
+          <div class="grid grid-cols-3 gap-2 text-sm mt-2 text-gray-700">
+            <span>• Foundation</span><span>• Concealer</span><span>• Powder</span>
+            <span>• Blush</span><span>• Eyeshadow</span><span>• Eyeliner</span>
+            <span>• Mascara</span><span>• Lipstick</span><span>• Lip Gloss</span>
+            <span>• Brushes</span><span>• Sponge</span><span>• Mirror</span>
+            <span>• Primer</span><span>• Highlighter</span><span>• Bronzer</span>
+            <span>• Setting Spray</span><span>• Makeup Remover</span>
+          </div>
+        </div>
+        <div class="bg-soft-pink p-6 rounded-2xl border border-pink-200">
+          <p class="text-sm text-pink-700">⚠️ <strong>Note:</strong> Before using any new cosmetic product, perform a patch test on a small area of skin to check for any allergic reactions. Discontinue use if irritation occurs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Card -->
+  <section class="py-10 max-w-4xl mx-auto px-4 sm:px-6 text-center fade-section">
+    <div class="bg-white rounded-3xl shadow-xl p-8 border border-pink-100">
+      <span class="bg-red-100 text-red-500 px-3 py-1 rounded-full text-xs font-bold uppercase">Limited Offer</span>
+      <div class="flex justify-center my-4">
+        <img src="Picture.jpg" alt="Makeup Kit" class="w-40 h-40 object-cover rounded-2xl shadow-lg float-animation" onerror="this.style.background='#fce9ec';">
+      </div>
+      <h3 class="text-2xl font-serif font-bold">17 in 1 Complete Makeup Kit</h3>
+      <p class="text-4xl font-bold gold-text mt-2">Rs. 2,350</p>
+      <button onclick="openOrderModal()" class="btn-pink text-white font-bold px-10 py-3 rounded-full mt-4 inline-flex items-center gap-2">
+        <i class="ri-shopping-bag-line"></i> Order Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 text-center fade-section">
+    <h2 class="text-3xl font-serif font-bold mb-6">Product Video</h2>
+    <div class="relative rounded-2xl overflow-hidden shadow-xl cursor-pointer" onclick="this.querySelector('i').style.display='none'">
+      <img src="Video.jpg" alt="Product Video" class="w-full h-64 md:h-80 object-cover" onerror="this.style.background='#f0e0e0';">
+      <div class="absolute inset-0 flex items-center justify-center bg-black/20">
+        <i class="ri-play-circle-fill text-6xl text-white opacity-90 hover:scale-110 transition"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Carousel -->
+  <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 fade-section">
+    <h2 class="text-3xl font-serif font-bold text-center mb-6">Gallery</h2>
+    <div class="carousel-container rounded-2xl shadow-lg relative">
+      <div class="carousel-track" id="galleryTrack">
+        <div class="carousel-slide"><img src="Sanwal.jpg" alt="Gallery 1" class="w-full h-64 md:h-80 object-cover" onerror="this.style.background='#fce9ec';"></div>
+        <div class="carousel-slide"><img src="Nadiya.jpg" alt="Gallery 2" class="w-full h-64 md:h-80 object-cover" onerror="this.style.background='#fdf0e8';"></div>
+      </div>
+      <button onclick="moveGallery(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow"><i class="ri-arrow-left-s-line"></i></button>
+      <button onclick="moveGallery(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow"><i class="ri-arrow-right-s-line"></i></button>
+    </div>
+  </section>
+
+  <!-- Reviews Carousel -->
+  <section class="py-12 bg-nude fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-3xl font-serif font-bold text-center mb-8">Customer Reviews</h2>
+      <div class="carousel-container relative">
+        <div class="review-carousel-track" id="reviewTrack">
+          <div class="review-slide p-3"><div class="bg-white p-5 rounded-2xl shadow">⭐⭐⭐⭐⭐<p class="font-semibold mt-2">"Best makeup kit ever! So many items."</p><span class="text-sm text-gray-500">- Ayesha</span></div></div>
+          <div class="review-slide p-3"><div class="bg-white p-5 rounded-2xl shadow">⭐⭐⭐⭐⭐<p class="font-semibold mt-2">"Amazing quality and fast delivery."</p><span class="text-sm text-gray-500">- Fatima</span></div></div>
+          <div class="review-slide p-3"><div class="bg-white p-5 rounded-2xl shadow">⭐⭐⭐⭐⭐<p class="font-semibold mt-2">"Perfect for daily use. Love it!"</p><span class="text-sm text-gray-500">- Nadia</span></div></div>
+          <div class="review-slide p-3"><div class="bg-white p-5 rounded-2xl shadow">⭐⭐⭐⭐⭐<p class="font-semibold mt-2">"Highly recommended for brides."</p><span class="text-sm text-gray-500">- Sara</span></div></div>
+        </div>
+        <button onclick="moveReviews(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow"><i class="ri-arrow-left-s-line"></i></button>
+        <button onclick="moveReviews(1)" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow"><i class="ri-arrow-right-s-line"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Options -->
+  <section class="py-12 max-w-4xl mx-auto px-4 sm:px-6 fade-section">
+    <h2 class="text-3xl font-serif font-bold text-center mb-8">💳 Payment Options</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-green-50 p-6 rounded-2xl border border-green-200 text-center">
+        <i class="ri-cash-line text-4xl text-green-600"></i>
+        <h3 class="font-bold text-lg mt-2">Cash on Delivery</h3>
+        <p class="text-sm text-gray-600">Pay when you receive your order</p>
+      </div>
+      <div class="bg-blue-50 p-6 rounded-2xl border border-blue-200">
+        <h3 class="font-bold text-lg text-center">Online Payment (Optional)</h3>
+        <div class="text-sm mt-3 space-y-1 text-gray-700">
+          <p><strong>Account Holder:</strong> Muhammad Sanaullah</p>
+          <p><strong>EasyPaisa:</strong> 03269076490</p>
+          <p><strong>NayaPay:</strong> 03269076490</p>
+          <p><strong>Faysal Bank:</strong> 3699701000014553</p>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">📌 Online payment is optional. You can also choose Cash on Delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-pink-100 py-10 fade-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <h4 class="font-serif text-2xl">Choice Store</h4>
+      <p class="text-sm text-gray-500 mt-1">Your Beauty, Our Priority</p>
+      <div class="flex justify-center space-x-6 text-2xl mt-4">
+        <a href="#" class="text-gray-600 hover:text-pink-500 transition"><i class="ri-instagram-line"></i></a>
+        <a href="#" class="text-gray-600 hover:text-pink-500 transition"><i class="ri-facebook-line"></i></a>
+        <a href="https://wa.me/923136751709" class="text-green-500 hover:text-green-600 transition"><i class="ri-whatsapp-line"></i></a>
+      </div>
+      <p class="text-xs text-gray-400 mt-6">© 2025 Choice Store. All rights reserved.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Order Modal -->
+<div id="orderModal" class="modal">
+  <div class="bg-white rounded-3xl max-w-md w-[92%] p-6 md:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+    <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-gray-700">&times;</button>
+    <h3 class="text-2xl font-serif font-bold text-center mb-6">Place Your Order</h3>
+    <form id="orderForm" class="space-y-4">
+      <div class="text-center">
+        <p class="text-sm text-gray-500 mb-2">Quantity</p>
+        <div class="flex items-center justify-center gap-4">
+          <button type="button" onclick="changeQty(-1)" class="w-10 h-10 rounded-full bg-gray-100 text-xl font-bold">−</button>
+          <span id="qtyDisplay" class="text-2xl font-bold w-10 text-center">1</span>
+          <button type="button" onclick="changeQty(1)" class="w-10 h-10 rounded-full bg-gray-100 text-xl font-bold">+</button>
+        </div>
+        <p class="text-lg font-bold mt-2">Total: <span id="totalPrice" class="gold-text">Rs. 2,350</span></p>
+      </div>
+      <input type="text" id="fullName" placeholder="Full Name" required class="w-full p-3 rounded-xl">
+      <input type="tel" id="phone" placeholder="Phone Number" required class="w-full p-3 rounded-xl">
+      <textarea id="address" placeholder="Complete Address" required rows="2" class="w-full p-3 rounded-xl"></textarea>
+      <select id="paymentMethod" required class="w-full p-3 rounded-xl">
+        <option value="">Select Payment Method</option>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Online Payment">Online Payment</option>
+      </select>
+      <div>
+        <label class="text-sm text-gray-600">Upload Payment Screenshot (Optional)</label>
+        <input type="file" id="screenshot" accept="image/*" class="w-full p-2 rounded-xl text-sm">
+      </div>
+      <button type="submit" class="w-full btn-whatsapp text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-lg">
+        <i class="ri-whatsapp-line"></i> Send Order via WhatsApp
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Sticky Mobile Order Button -->
+<div class="sticky-order-btn">
+  <button onclick="openOrderModal()" class="btn-pink text-white font-bold text-lg py-4 rounded-full shadow-2xl w-full flex items-center justify-center gap-2">
+    <i class="ri-shopping-bag-line"></i> Order Now
+  </button>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/923136751709" target="_blank" class="hidden md:flex fixed bottom-6 right-6 z-40 btn-whatsapp text-white p-4 rounded-full shadow-2xl pulse-whatsapp text-2xl hover:scale-110 transition">
+  <i class="ri-whatsapp-line"></i>
+</a>
+
+<script>
+  let quantity = 1;
+  const pricePerUnit = 2350;
+  const whatsappNumber = "923136751709";
+
+  function updateTotal() {
+    document.getElementById('qtyDisplay').textContent = quantity;
+    document.getElementById('totalPrice').textContent = `Rs. ${(quantity * pricePerUnit).toLocaleString()}`;
+  }
+  window.changeQty = (delta) => {
+    quantity = Math.max(1, quantity + delta);
+    updateTotal();
+  };
+
+  function openOrderModal() { document.getElementById('orderModal').classList.add('active'); }
+  function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+  window.openOrderModal = openOrderModal;
+  window.closeOrderModal = closeOrderModal;
+
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const payment = document.getElementById('paymentMethod').value;
+    if (!name || !phone || !address || !payment) return alert('Please fill all required fields.');
+    const total = quantity * pricePerUnit;
+    let message = `New Order - Choice Store%0A%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0AQuantity: ${quantity}%0ATotal: Rs. ${total}%0APayment Method: ${payment}`;
+    const fileInput = document.getElementById('screenshot');
+    if (fileInput.files.length > 0) {
+      message += '%0APayment Screenshot: (Attached - please send separately)';
+    }
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+    this.reset();
+    quantity = 1;
+    updateTotal();
+    closeOrderModal();
+  });
+
+  // Gallery Carousel
+  let galleryIndex = 0;
+  window.moveGallery = (dir) => {
+    const track = document.getElementById('galleryTrack');
+    const slides = track.children;
+    galleryIndex = (galleryIndex + dir + slides.length) % slides.length;
+    track.style.transform = `translateX(-${galleryIndex * 100}%)`;
+  };
+
+  // Reviews Carousel
+  let reviewIndex = 0;
+  window.moveReviews = (dir) => {
+    const track = document.getElementById('reviewTrack');
+    const slides = track.children;
+    const visibleSlides = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+    const maxIndex = Math.ceil(slides.length / visibleSlides) - 1;
+    reviewIndex = Math.max(0, Math.min(reviewIndex + dir, maxIndex));
+    track.style.transform = `translateX(-${reviewIndex * 100}%)`;
+  };
+
+  // Fade animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+
+  window.onclick = (e) => {
+    if (e.target === document.getElementById('orderModal')) closeOrderModal();
+  };
+</script>
+</body>
+</html>
